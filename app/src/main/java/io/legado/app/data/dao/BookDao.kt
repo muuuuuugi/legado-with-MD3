@@ -112,7 +112,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -157,7 +156,6 @@ interface BookDao {
         latestChapterTitle,
         latestChapterTime,
         lastCheckCount,
-        lastCheckTime,
         totalChapterNum,
         durChapterIndex,
         type,
@@ -196,7 +194,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -239,7 +236,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -283,7 +279,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -328,7 +323,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -368,7 +362,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -409,7 +402,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -449,7 +441,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -489,7 +480,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -528,7 +518,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -569,7 +558,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -610,7 +598,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -649,7 +636,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -691,7 +677,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -727,7 +712,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -766,7 +750,6 @@ interface BookDao {
             latestChapterTitle,
             latestChapterTime,
             lastCheckCount,
-            lastCheckTime,
             totalChapterNum,
             durChapterIndex,
             type,
@@ -1097,8 +1080,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1114,8 +1096,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1134,8 +1115,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1152,8 +1132,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1170,8 +1149,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1189,8 +1167,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1208,8 +1185,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1226,8 +1202,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1244,8 +1219,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1262,8 +1236,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1280,8 +1253,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1298,8 +1270,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1316,8 +1287,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1334,8 +1304,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1352,8 +1321,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
@@ -1370,8 +1338,7 @@ interface BookDao {
         SELECT bookUrl, name, author, origin, originName,
             coverUrl, customCoverUrl, durChapterTitle, durChapterTime,
             durChapterPos, latestChapterTitle, latestChapterTime,
-            lastCheckCount,
-            lastCheckTime, totalChapterNum, durChapterIndex,
+            lastCheckCount, totalChapterNum, durChapterIndex,
             type, `group`, `order`, canUpdate,
             ifnull(customIntro, ifnull(listIntro, intro)) as intro, kind, customTag, seriesId, seriesOrder, wordCount
         FROM books
