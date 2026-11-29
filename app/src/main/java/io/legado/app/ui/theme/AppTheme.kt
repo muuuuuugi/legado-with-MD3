@@ -224,7 +224,10 @@ private fun AppThemeActual(
                     if (themeColors.composeEngine == ComposeEngine.Oxygen) {
                         ProvideOxygenTheme(useDefaultColors = useBuiltInPalette, content = content)
                     } else if (themeColors.composeEngine == ComposeEngine.Coui && ThemeResolver.isCouiSupported()) {
-                        ProvideCouiTheme(themeColors.isDark, useBuiltInPalette) {
+                        // 自定义主题色是用户明确选的色值：原样下发，不让 HCT 提饱和把 #123456 抬成 #00345E。
+                        val keepExactPrimary =
+                            appThemeMode == AppThemeMode.Custom && enableDeepPersonalization
+                        ProvideCouiTheme(themeColors.isDark, useBuiltInPalette, useHctColors = !keepExactPrimary) {
                             // COUI 菜单的玻璃材质要采样所属窗口的内容根；单参数版保留隔离，
                             // 与 Mochi 分支一样用 propagateMinConstraints 保持内容测量不变。
                             ProvideCouiMenuBackdrop { backdropModifier ->

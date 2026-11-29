@@ -100,7 +100,9 @@ class ThemeConfigCouiThemeContractTest {
         )
         assertTrue(
             "COUI 原生控件未跟随开关",
-            source.contains("ProvideCouiTheme(themeColors.isDark, useBuiltInPalette)"),
+            // 第二个位置参数必须仍是 useBuiltInPalette；显式调色板覆盖时才追加
+            // useHctColors=false（用户选色原样下发，见 AppThemeEngineTest）。
+            source.contains("ProvideCouiTheme(themeColors.isDark, useBuiltInPalette"),
         )
         assertFalse(
             "仍残留按 Dynamic 无条件接管配色的旧变量",

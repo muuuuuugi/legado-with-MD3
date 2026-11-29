@@ -61,9 +61,10 @@ internal fun couiDefaultColorScheme(isDark: Boolean): ColorScheme {
 internal fun ProvideCouiTheme(
     isDark: Boolean,
     useDefaultColors: Boolean = false,
+    useHctColors: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    val style = remember { CouiMaterial3Style() }
+    val style = remember(useHctColors) { CouiMaterial3Style(useHctColors) }
     val defaults = style.themeDefaults(isDark)
     val colors = if (useDefaultColors) {
         val preset = if (isDark) CouiPresets.Dark else CouiPresets.Light
