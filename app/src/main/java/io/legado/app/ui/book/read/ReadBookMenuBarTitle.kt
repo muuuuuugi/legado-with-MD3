@@ -389,6 +389,7 @@ internal fun ReadMenuGlassIconButton(
     selected: Boolean = false,
     menuBorderEnabled: Boolean = false,
     contentDescription: String? = null,
+    enabled: Boolean = true,
 ) {
     ReadMenuGlassButtonSurface(
         onClick = onClick,
@@ -402,6 +403,7 @@ internal fun ReadMenuGlassIconButton(
         selected = selected,
         menuBorderEnabled = menuBorderEnabled,
         contentDescription = contentDescription,
+        enabled = enabled,
     ) { tint ->
         AppIcon(
             imageVector = icon,
@@ -426,13 +428,15 @@ internal fun ReadMenuGlassButtonSurface(
     selected: Boolean = false,
     menuBorderEnabled: Boolean = false,
     contentDescription: String? = null,
+    /** 到达首/末章时置灰并且不接收点击：让"点了没反应"变成"看得出来不能点"。 */
+    enabled: Boolean = true,
     content: @Composable (Color) -> Unit,
 ) {
     val shape = CircleShape
     val tint = when {
         selected -> LegadoTheme.colorScheme.primary
         else -> LegadoTheme.colorScheme.onSurfaceVariant
-    }
+    }.let { if (enabled) it else it.copy(alpha = 0.38f) }
     val containerColor = readMenuIconButtonContainerColor(
         selected = selected,
         iconStyle = iconStyle,
@@ -478,6 +482,7 @@ internal fun ReadMenuGlassButtonSurface(
                 )
                 .then(if (border != null) Modifier.border(border, shape) else Modifier)
                 .combinedClickable(
+                    enabled = enabled,
                     indication = if (glassEnabled) null else LocalIndication.current,
                     interactionSource = remember { MutableInteractionSource() },
                     role = Role.Button,

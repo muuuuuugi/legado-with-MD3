@@ -786,6 +786,7 @@ class ReadBookViewModel(
                 openChapter(intent.index, intent.pos)
             }
             is ReadBookIntent.SkipToPage -> ReadBook.skipToPage(intent.pageIndex)
+            is ReadBookIntent.RetryChapterLoad -> ReadBook.retryCurrentChapter()
             is ReadBookIntent.ToggleMenu -> {
                 if (_uiState.value.menuVisible) {
                     _uiState.update {
@@ -2091,6 +2092,7 @@ class ReadBookViewModel(
             bookName = book?.name ?: "",
             chapterName = chapterInput?.displayTitle ?: "",
             chapterUrl = chapterInput?.chapter?.url ?: "",
+            chapterContentReady = chapterInput != null,
             chapterSize = ReadBook.chapterSize,
             chapterPayable = chapterInput?.isPayable == true,
             durChapterIndex = ReadBook.durChapterIndex,
