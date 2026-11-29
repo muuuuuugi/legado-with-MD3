@@ -61,10 +61,12 @@ internal fun couiDefaultColorScheme(isDark: Boolean): ColorScheme {
 internal fun ProvideCouiTheme(
     isDark: Boolean,
     useDefaultColors: Boolean = false,
+    useHctColors: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    // Keep the host's primary color exact for custom and nested palettes.
-    val style = remember { CouiMaterial3Style(useHctColors = false) }
+    // 显式选色（自定义主题 / 嵌套调色板）由调用方把 useHctColors 传成 false，
+    // 这里只把参数透传给样式，避免 HCT 提饱和把 #123456 抬成 #00345E。
+    val style = remember(useHctColors) { CouiMaterial3Style(useHctColors) }
     val defaults = style.themeDefaults(isDark)
     val colors = if (useDefaultColors) {
         val preset = if (isDark) CouiPresets.Dark else CouiPresets.Light

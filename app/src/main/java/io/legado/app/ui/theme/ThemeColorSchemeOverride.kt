@@ -194,7 +194,8 @@ fun ProvideColorSchemeOverride(
                     if (composeEngine == ComposeEngine.Oxygen) {
                         ProvideOxygenTheme(colorScheme, resolvedIsDark, content = content)
                     } else if (composeEngine == ComposeEngine.Coui && ThemeResolver.isCouiSupported()) {
-                        ProvideCouiTheme(resolvedIsDark, content = content)
+                        // 显式调色板就是用户选的颜色：关掉 HCT 提饱和，否则 #285040 会被抬成 #00533C。
+                        ProvideCouiTheme(resolvedIsDark, useHctColors = false, content = content)
                     } else {
                         content()
                     }
