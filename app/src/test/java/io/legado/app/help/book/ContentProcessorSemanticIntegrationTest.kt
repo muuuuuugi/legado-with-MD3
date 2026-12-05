@@ -173,7 +173,10 @@ class ContentProcessorSemanticIntegrationTest {
             val day = ReadBook.chapterThemeLoadGeneration
             // 下载失败没有正文文件；实时译文则须优先于磁盘原文。
             ReadBook.loadContentAwait(next.index, upContent = false)
-            val failure = checkNotNull(ReadBook.readerChapterInputWindow.next).source.semanticContent
+            // F05：正文加载失败不再把错误文案当「正文」下发，失败只写 msg（失败卡片接管），
+            // 因此这里不会有可排版的邻章窗口，失败计数照旧累加。
+            assertNull(ReadBook.readerChapterInputWindow.next)
+            val failure = checkNotNull(ReadBook.msg)
             assertTrue(failure, failure.contains("offline-fixture"))
             assertEquals(1, ReadBook.downloadFailChapters[next.index])
             BookHelp.saveContent(book, next, "书源原文", ChapterCacheTheme.current(source))

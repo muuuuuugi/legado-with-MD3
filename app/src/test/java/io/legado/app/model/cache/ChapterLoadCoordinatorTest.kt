@@ -31,13 +31,13 @@ class ChapterLoadCoordinatorTest {
     @Test
     fun twoWaitersOnTheSameChapterShareOneRequest() = runBlocking {
         var fetchCount = 0
-        val coordinator = ChapterLoadCoordinator(scope)
+        val coordinator = ChapterLoadCoordinator<String>(scope)
 
         val first = async { coordinator.load(7, 2_000) { fetchCount++; delay(80); "正文" } }
         val second = async { coordinator.load(7, 2_000) { fetchCount++; delay(80); "正文" } }
 
-        assertTrue(first.await() is ChapterLoadResult.Success)
-        assertTrue(second.await() is ChapterLoadResult.Success)
+        assertTrue(first.await() is ChapterLoadResult.Success<*>)
+        assertTrue(second.await() is ChapterLoadResult.Success<*>)
         assertEquals(1, fetchCount)
     }
 
@@ -45,13 +45,13 @@ class ChapterLoadCoordinatorTest {
     @Test
     fun shortDeadlineTimesOutWithoutKillingTheSharedRequest() = runBlocking {
         var fetchCount = 0
-        val coordinator = ChapterLoadCoordinator(scope)
+        val coordinator = ChapterLoadCoordinator<String>(scope)
 
         val impatient = async { coordinator.load(3, 30) { fetchCount++; delay(150); "正文" } }
         val patient = async { coordinator.load(3, 2_000) { fetchCount++; delay(150); "正文" } }
 
         assertTrue(impatient.await() is ChapterLoadResult.Timeout)
-        assertTrue(patient.await() is ChapterLoadResult.Success)
+        assertTrue(patient.await() is ChapterLoadResult.Success<*>)
         assertEquals(1, fetchCount)
     }
 
@@ -59,7 +59,7 @@ class ChapterLoadCoordinatorTest {
     @Test
     fun cancellingOneWaiterKeepsTheSharedRequestAlive() = runBlocking {
         var fetchCount = 0
-        val coordinator = ChapterLoadCoordinator(scope)
+        val coordinator = ChapterLoadCoordinator<String>(scope)
 
         val leaving = launch { coordinator.load(9, 2_000) { fetchCount++; delay(120); "正文" } }
         delay(30)
@@ -67,7 +67,7 @@ class ChapterLoadCoordinatorTest {
 
         val later = coordinator.load(9, 2_000) { fetchCount++; delay(120); "正文" }
 
-        assertTrue(later is ChapterLoadResult.Success)
+        assertTrue(later is ChapterLoadResult.Success<*>)
         assertEquals(1, fetchCount)
     }
 
@@ -75,7 +75,7 @@ class ChapterLoadCoordinatorTest {
     @Test
     fun failureReachesWaitersAndNextCallFetchesAgain() = runBlocking {
         var fetchCount = 0
-        val coordinator = ChapterLoadCoordinator(scope)
+        val coordinator = ChapterLoadCoordinator<String>(scope)
 
         val failed = coordinator.load(5, 2_000) {
             fetchCount++
@@ -87,7 +87,7 @@ class ChapterLoadCoordinatorTest {
             fetchCount++
             "正文"
         }
-        assertTrue(retried is ChapterLoadResult.Success)
+        assertTrue(retried is ChapterLoadResult.Success<*>)
         assertEquals(2, fetchCount)
     }
 }
