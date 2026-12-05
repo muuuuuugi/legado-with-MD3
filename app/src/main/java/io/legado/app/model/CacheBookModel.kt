@@ -96,7 +96,8 @@ class CacheBookModel(
     private val pausedChapterSet = linkedSetOf<Int>()
     private val pendingReadRequestMap = hashMapOf<Int, PendingReadRequest>()
     /** 同章在途正文请求：阅读、预取、朗读共享同一份网络请求，各自只带自己的 deadline。 */
-    private val contentLoader = ChapterLoadCoordinator<ChapterContentResult>(loadScope)
+    private val contentLoader =
+        ChapterLoadCoordinator<Result<ChapterContentResult>>(loadScope)
     private val chapterTasks = hashMapOf<Int, Coroutine<*>>()
     private val tasks = CompositeCoroutine()
     private val repository = CacheDownloadRepository()
@@ -850,15 +851,19 @@ class CacheBookModel(
     internal suspend fun loadAwait(
         chapter: BookChapter,
         deadlineMs: Long,
-    ): ChapterLoadResult<ChapterContentResult> =
-        when (val loaded = contentLoader.load(chapter.index, deadlineMs) { downloadAwait(chapter) }) {
+    ): ChapterLoadResult<ChapterContentResult> {
+        val loaded = contentLoader.load(chapter.index, deadlineMs) {
+            downloadAwait(chapter)
+        }
+        return when (loaded) {
             is ChapterLoadResult.Success -> loaded.content.fold(
                 onSuccess = { ChapterLoadResult.Success(it) },
                 onFailure = { ChapterLoadResult.Error(it) },
             )
             ChapterLoadResult.Timeout -> ChapterLoadResult.Timeout
-            is ChapterLoadResult.Error -> loaded
+            is ChapterLoadResult.Error -> ChapterLoadResult.Error(loaded.cause)
         }
+    }
 
     internal suspend fun downloadAwait(chapter: BookChapter): Result<ChapterContentResult> =
         CacheRecoveryWork.observe(chapter.bookUrl, CacheDownloadActivity.Running) {
