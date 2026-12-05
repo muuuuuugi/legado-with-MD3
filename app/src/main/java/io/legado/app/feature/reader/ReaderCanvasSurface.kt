@@ -201,6 +201,13 @@ private const val SelectionHandleFadeInMillis = 140
  */
 private const val MAX_GOOGLE_CURL_READY_WAIT_FRAMES = 30
 
+/** 鼠标滚轮一格等于 1/3 屏：步子再小要滚很多下才翻页，再大就失去滚轮的连续感。 */
+private const val WHEEL_SCROLL_DIVISOR = 3f
+
+/** 滚轮步进的动画时长区间（按步距折算后钳制，太快就看不出"滑动"）。 */
+private const val WHEEL_SCROLL_MIN_DURATION_MILLIS = 160
+private const val WHEEL_SCROLL_MAX_DURATION_MILLIS = 320
+
 @Composable
 fun ReaderCanvasSurface(
     hostPages: ReaderPageWindow,
@@ -251,6 +258,11 @@ fun ReaderCanvasSurface(
     configuredTouchSlopPx: Int,
     noAnimationScrollPage: Boolean,
     externalPageTurns: Flow<ReaderTurnDirection>,
+    /**
+     * 鼠标滚轮的步进请求。滚动模式下按 1/3 屏做带动画的位移，翻页模式下退化为整页翻页，
+     * 不再像旧实现那样"一格 = 一整页且无动画"。
+     */
+    externalWheelScrolls: Flow<ReaderTurnDirection>,
     externalSelectionCancels: Flow<Unit>,
     externalSelectionExtensions: Flow<ReaderSelection>,
     /** 宿主要求建立选区（全文搜索命中）：旧 View 的命中就是一次真选区，带手柄与菜单。 */
@@ -821,6 +833,67 @@ fun ReaderCanvasSurface(
     }
     fun showComposeAccessibilityMenu() {
         dispatchTapAction(ReaderTapAction.MENU)
+    }
+    /**
+     * 鼠标滚轮一格：滚动模式只走 1/3 屏的位移（带滑动动画），
+     * 而不是像点击那样整屏跨页；翻页模式没有"半页"可言，退回整页翻页。
+     *
+     * 连续滚动的多格会各自发起一次动画：每次从当前位移起算，自然累加成 1/3、2/3、整屏，
+     * 中间不会因为上一段动画没跑完就丢事件（旧路径靠 200ms 防抖合并，滚两格只翻一页）。
+     */
+    fun wheelScrollPage(direction: ReaderTurnDirection) {
+        if (transitionMode != ReaderTransitionMode.SCROLL) {
+            accessibilityPageTurn(direction)
+            return
+        }
+        val window = currentPageWindow()
+        val page = window.current ?: return
+        pageMotionJob?.cancel()
+        pageMotionJob = animationScope.launch {
+            scrollMotionActive = true
+            try {
+                val viewport = page.scrollViewportExtentPx().coerceAtLeast(1f)
+                val distance =
+                    viewport / WHEEL_SCROLL_DIVISOR *
+                        if (direction == ReaderTurnDirection.PREVIOUS) 1f else -1f
+                // 时长随步距折算，但给滚轮一个下限：按整屏基准折算出来的 1/3 屏只有 120ms 左右，
+                // 再短就看不出"滑动"了。
+                val durationMillis = ReaderScrollPolicy
+                    .stepDurationMillis(distance, viewport, latestPageTurnSpeed.baseDurationMillis)
+                    .coerceIn(WHEEL_SCROLL_MIN_DURATION_MILLIS, WHEEL_SCROLL_MAX_DURATION_MILLIS)
+                var lastValue = 0f
+                Animatable(0f).animateTo(
+                    distance,
+                    tween(durationMillis = durationMillis, easing = LinearEasing),
+                ) {
+                    val delta = value - lastValue
+                    lastValue = value
+                    val latestWindow = currentPageWindow()
+                    val currentPage = latestWindow.current ?: return@animateTo
+                    val result = ReaderScrollPolicy.apply(
+                        scrollOffset,
+                        delta,
+                        latestWindow.previous?.scrollExtentPx ?: 0f,
+                        currentPage.scrollExtentPx,
+                        currentPage.scrollViewportExtentPx(),
+                        ReaderPageNavigator.canTurnPrevious(latestWindow, latestHasPreviousChapter()),
+                        ReaderPageNavigator.canTurnNext(latestWindow, latestHasNextChapter()),
+                    )
+                    applyScrollResult(result, latestWindow)
+                    if (result.hitBoundary) throw ReaderScrollBoundaryReached()
+                }
+            } catch (_: ReaderScrollBoundaryReached) {
+                // 滚动模式触边界保持静默（见 reportScrollBoundary 的说明）。
+            } finally {
+                scrollMotionActive = false
+            }
+        }
+    }
+
+    LaunchedEffect(externalWheelScrolls) {
+        externalWheelScrolls.collect { direction ->
+            wheelScrollPage(direction)
+        }
     }
     LaunchedEffect(externalPageTurns) {
         externalPageTurns.collect { direction ->

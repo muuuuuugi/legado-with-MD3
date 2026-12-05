@@ -845,6 +845,7 @@ fun ReadBookRouteScreen(
                 configuredTouchSlopPx = readPreferences.pageTouchSlop,
                 noAnimationScrollPage = readPreferences.noAnimScrollPage,
                 externalPageTurns = controller.composePageTurns,
+                externalWheelScrolls = controller.composeWheelScrolls,
                 externalSelectionCancels = controller.composeSelectionCancels,
                 externalSelectionExtensions = controller.composeSelectionExtensions,
                     externalSelections = controller.composeSelections,

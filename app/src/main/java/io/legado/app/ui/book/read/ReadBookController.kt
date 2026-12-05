@@ -435,6 +435,13 @@ class ReadBookController(
     private var readerBackgroundLoadGeneration = 0L
     private val _composePageTurns = MutableSharedFlow<ReaderTurnDirection>(extraBufferCapacity = 16)
     val composePageTurns = _composePageTurns.asSharedFlow()
+
+    /**
+     * 鼠标滚轮的步进请求：与翻页分开成一条流，画布才能在滚动模式下按 1/3 屏带动画位移，
+     * 而不是被当成"翻一整页"。滚轮不该走按键那条 200ms 防抖——滚两格就会被合并成一页。
+     */
+    private val _composeWheelScrolls = MutableSharedFlow<ReaderTurnDirection>(extraBufferCapacity = 16)
+    val composeWheelScrolls = _composeWheelScrolls.asSharedFlow()
     private val _composeSelectionCancels = MutableSharedFlow<Unit>(extraBufferCapacity = 16)
     val composeSelectionCancels = _composeSelectionCancels.asSharedFlow()
     private val _composeSelectionExtensions = MutableSharedFlow<ReaderSelection>(extraBufferCapacity = 1)
@@ -2966,6 +2973,18 @@ class ReadBookController(
 
     override fun mouseWheelPage(direction: PageDirection) {
         if (menuLayoutIsVisible || !readSettingsGateway.currentSettings.mouseWheelPage) {
+            return
+        }
+        val wheelDirection = when (direction) {
+            PageDirection.NEXT -> ReaderTurnDirection.NEXT
+            PageDirection.PREV -> ReaderTurnDirection.PREVIOUS
+            PageDirection.NONE -> null
+        }
+        // 有画布时交给画布：滚动模式走 1/3 屏的滑动动画，翻页模式退化为整页翻页。
+        // 没有画布（尚未进入组合 / 旧渲染路径）才退回按键翻页。
+        if (wheelDirection != null && directReaderPages.isNotEmpty() &&
+            _composeWheelScrolls.tryEmit(wheelDirection)
+        ) {
             return
         }
         keyPageDebounce(direction, mouseWheel = true, longPress = false)
